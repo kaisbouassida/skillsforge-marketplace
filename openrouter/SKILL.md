@@ -317,3 +317,8 @@ creative = client.chat.completions.create(
 8. **Use auto-routing** when unsure which model performs best
 9. **Implement proper error handling** for rate limits and failures
 10. **Cache prompts** for repeated requests to reduce costs
+
+## Amélioration continue
+
+- **Quand noter** : quand l'utilisateur corrige un résultat de ce skill ou change sa façon de faire, ajouter une ligne datée dans `references/retours.md` (ce qui a été corrigé, la règle à suivre ensuite).
+- **Relire** : `references/retours.md` avant chaque usage du skill.
