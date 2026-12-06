@@ -1,9 +1,13 @@
 ---
 name: openrouter
-description: OpenRouter API - Unified access to 400+ AI models through one API
+description: OpenRouter API - Unified access to 400+ AI models through one API. Déclencheurs en français : « second avis d'un autre modèle », « demande à Gemini », « appelle un autre modèle », « via OpenRouter ».
 ---
 
 # OpenRouter Skill
+
+Source : auteur Tim Green, version 1.0.0, licence MIT, dépôt https://github.com/rawveg/claude-skills-marketplace (d'après `plugin.json`). Retouche locale du 06/12/2026 : déclencheurs français dans la description, quatre copies d'une page d'erreur « Author Not Found » retirées de `references/` avec leur index et les renvois, identifiants de modèles périmés remplacés d'après la liste publique d'OpenRouter du jour, note sur la clé et la facturation, section « Amélioration continue ».
+
+Clé et coût : la clé se lit dans la variable d'environnement `OPENROUTER_API_KEY`. Ne jamais l'écrire dans un fichier ni l'afficher (les exemples ci-dessous écrivent `<OPENROUTER_API_KEY>` à sa place). Chaque appel est facturé par OpenRouter.
 
 Comprehensive assistance with OpenRouter API development, providing unified access to hundreds of AI models through a single endpoint with intelligent routing, automatic fallbacks, and standardized interfaces.
 
@@ -70,7 +74,7 @@ curl https://openrouter.ai/api/v1/chat/completions \
 completion = client.chat.completions.create(
     model="openai/gpt-4o",
     extra_body={
-        "models": ["anthropic/claude-3.5-sonnet", "gryphe/mythomax-l2-13b"],
+        "models": ["anthropic/claude-sonnet-5.5", "gryphe/mythomax-l2-13b"],
     },
     messages=[{"role": "user", "content": "Your prompt here"}]
 )
@@ -80,7 +84,7 @@ completion = client.chat.completions.create(
 ```typescript
 const completion = await client.chat.completions.create({
     model: 'openai/gpt-4o',
-    models: ['anthropic/claude-3.5-sonnet', 'gryphe/mythomax-l2-13b'],
+    models: ['anthropic/claude-sonnet-5.5', 'gryphe/mythomax-l2-13b'],
     messages: [{ role: 'user', content: 'Your prompt here' }],
 });
 ```
@@ -157,8 +161,8 @@ OpenRouter provides intelligent routing capabilities:
 ### Model Naming Convention
 Models use the format `provider/model-name`:
 - `openai/gpt-4o` - OpenAI's GPT-4 Optimized
-- `anthropic/claude-3.5-sonnet` - Anthropic's Claude 3.5 Sonnet
-- `google/gemini-2.0-flash-exp:free` - Google's free Gemini model
+- `anthropic/claude-sonnet-5.5` - Anthropic's Claude Sonnet 5.5
+- `google/gemini-3.8-flash` - Google's Gemini Flash model
 - `openrouter/auto` - Auto-routing system
 
 ### Sampling Parameters
@@ -199,20 +203,14 @@ Models use the format `provider/model-name`:
 
 ## Reference Files
 
-This skill includes comprehensive documentation in `references/`:
-
-- **llms-full.md** - Complete list of available models with metadata
-- **llms-small.md** - Curated subset of popular models
-- **llms.md** - Standard model listings
-
-Use `view` to read specific reference files when detailed model information is needed.
+The model list changes often: read it live with `GET https://openrouter.ai/api/v1/models` (public, no key needed) instead of relying on a local copy.
 
 ## Working with This Skill
 
 ### For Beginners
 1. Start with basic chat completion examples (Python/JavaScript/cURL above)
 2. Use the standard OpenAI SDK for easy integration
-3. Try simple model names like `openai/gpt-4o` or `anthropic/claude-3.5-sonnet`
+3. Try simple model names like `openai/gpt-4o` or `anthropic/claude-sonnet-5.5`
 4. Keep parameters simple initially (just model and messages)
 
 ### For Intermediate Users
@@ -240,8 +238,8 @@ try:
         model="openai/gpt-4o",
         extra_body={
             "models": [
-                "anthropic/claude-3.5-sonnet",
-                "google/gemini-2.0-flash-exp:free"
+                "anthropic/claude-sonnet-5.5",
+                "google/gemini-3.8-flash"
             ]
         },
         messages=[{"role": "user", "content": "Your prompt"}]
@@ -254,13 +252,13 @@ except Exception as e:
 ```python
 # Use cheaper models for simple tasks
 simple_completion = client.chat.completions.create(
-    model="google/gemini-2.0-flash-exp:free",
+    model="google/gemini-3.8-flash",
     messages=[{"role": "user", "content": "Simple question"}]
 )
 
 # Use premium models for complex tasks
 complex_completion = client.chat.completions.create(
-    model="openai/o1",
+    model="openai/gpt-5.5",
     messages=[{"role": "user", "content": "Complex reasoning task"}]
 )
 ```
